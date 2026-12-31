@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Album</title>
+<link rel="icon" href="/favicon.ico?v=record">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3e9;color:#22221f;font:16px/1.45 "Segoe UI",sans-serif;text-align:center}
+main{min-height:100svh;display:grid;justify-items:center;align-content:center;padding:32px 18px}
+h1{font:bold clamp(36px,7vw,54px)/1.08 Georgia;letter-spacing:-.055em;margin:0 0 32px}
+#art{width:min(68vw,36vh,320px);aspect-ratio:1;position:relative;display:block;isolation:isolate;margin-bottom:26px}
+#art:before{content:"";position:absolute;inset:2% -18% 2% 22%;border-radius:50%;background:radial-gradient(circle,#faf4db 1%,#ef522a 1% 16%,#ffb234 16% 19%,transparent 19%),repeating-radial-gradient(circle,#ffffff10 0 1px,transparent 1px 4px),conic-gradient(#141414,#444,#121212,#202020,#444,#141414);box-shadow:2px 6px 10px #0002;z-index:-1}
+#art:not([href]){transform:translateX(-9%)}
+#art[href]:before{display:none}
+#art>*{width:100%;height:100%;box-shadow:0 12px 22px #361b0026;object-fit:contain}
+h2,p{margin:0;max-width:min(92vw,460px);overflow-wrap:anywhere}
+h2{font-size:23px;letter-spacing:-.03em}
+p{color:#625e56}
+button,input{font:inherit}
+button{cursor:pointer;border:none;background:#20211e;color:white;padding:15px 30px;border-radius:40px;font-weight:650;margin-top:22px}
+button:hover{background:#393b35}
+button:disabled{opacity:.6;cursor:wait}
+button svg{vertical-align:middle;margin-right:10px}
+a{color:inherit}
+dialog{background:#fffdf7;color:inherit;text-align:left;border:none;border-radius:20px;width:min(92vw,435px);padding:26px}
+dialog::backdrop{background:#17150f80}
+ol{padding-left:22px}
+li{margin:12px 0}
+code{user-select:all;overflow-wrap:anywhere;color:#993217}
+input{width:100%;padding:10px;border:1px solid #aaa;border-radius:8px;margin-top:5px}
+#settings,#cancel{background:transparent;color:#625e56;text-decoration:underline;font-size:14px;padding:6px 12px;font-weight:400}
+#message{margin-top:12px;color:#a32a12}
+#message:empty{display:none}
+</style>
+<main>
+<h1>Random Album</h1>
+<a id="art" target="_blank" rel="noopener">
+<svg id="sleeve" viewBox="0 0 300 300" aria-hidden="true">
+<rect width="300" height="300" fill="#ffb643"/>
+<circle cx="151" cy="136" r="105" fill="#ed4927"/>
+<path fill="#fcebc4" d="M0 165Q65 115 143 180T300 165V300H0"/>
+<path fill="#19483e" d="M0 234C120 230 172 100 300 130V300H0"/>
+<path fill="#181c1a" d="M0 180C120 164 166 277 300 214V300H0"/>
+<g stroke="#ffb643" stroke-width="2" fill="none">
+<path d="M0 189C120 173 166 286 300 223"/>
+<path d="M0 198C120 182 166 295 300 232"/>
+<path d="M0 207C120 191 166 304 300 241"/>
+<path d="M0 216C120 200 166 313 300 250"/>
+<path d="M0 225C120 209 166 322 300 259"/>
+<path d="M0 234C120 218 166 331 300 268"/>
+<path d="M0 243C120 227 166 340 300 277"/>
+<path d="M0 252C120 236 166 349 300 286"/>
+<path d="M0 261C120 245 166 358 300 295"/>
+</g></svg>
+<img id="cover" hidden alt="">
+</a>
+<h2 id="name"></h2>
+<p id="artist">Pick a random album from your Spotify library.</p>
+<button id="pick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg><span id="label">Connect to Spotify</span></button>
+<p id="message" role="status"></p>
+<button id="settings" hidden></button>
+</main>
+<dialog id="setup">
+<form id="config">
+<h2>Connect your library</h2>
+<p>This one-time setup requires Spotify Premium.</p>
+<ol>
+<li>In the <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Dashboard ↗</a>, create an app and select Web API.</li>
+<li>Save this address under Redirect URIs<br><code>http://127.0.0.1:8765/callback</code></li>
+<li>Paste your app’s Client ID below. Keep your Client Secret private.</li>
+</ol>
+<label>Client ID<input id="client" required pattern="[a-zA-Z0-9]{32}" title="32 letters or digits" autocomplete="off"></label>
+<button>Continue</button><button id="cancel" type="button">Cancel</button>
+</form>
+</dialog>
+<script src="/app.js"></script>
+</html>
